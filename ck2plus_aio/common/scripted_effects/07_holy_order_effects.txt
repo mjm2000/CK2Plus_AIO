@@ -323,6 +323,7 @@ abdicate_holy_order_if_religion_changes_effect = {
 		limit = {
 			holy_order = yes
 			ai = yes
+			NOT = { has_global_flag = holy_order_leader_abdicating } # The successor may convert while taking over, which would call this effect again without end
 
 			any_demesne_title = {
 				holy_order = yes
@@ -335,7 +336,10 @@ abdicate_holy_order_if_religion_changes_effect = {
 
 		log = "[This.GetTitledFirstName] was found to be unfit to lead [This.PrimaryTitle.GetName] due to religious conflict!\nTitle is [This.PrimaryTitle.holy_order_religion.GetName], but leader is [This.Religion.GetName].\n"
 		log = "ROOT = [Root.GetTitledFirstName]\nFROM = [From.GetTitledFirstName]\nPREV = [Prev.GetTitledFirstName]"
+
+		set_global_flag = holy_order_leader_abdicating
 		abdicate = yes
+		clr_global_flag = holy_order_leader_abdicating
 	}
 }
 
